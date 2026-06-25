@@ -1,0 +1,98 @@
+# INTERNSHIP PROJECT REPORT
+
+**Project Title:** Career Compass AI – Smart Career & College Guidance System  
+**Company:** Anti Gravity  
+
+---
+
+## ABSTRACT
+Career guidance in the modern education sector is often generic, lacking personalization, and largely disconnected from real-time dynamic data. The objective of this internship project, undertaken at Anti Gravity, was to develop **Career Compass AI**, a full-stack, AI-driven Smart Career and College Guidance System. 
+
+The platform utilizes a modern technology stack (React.js, Node.js, Express.js) integrated with Google's Gemini 2.5 API to provide personalized 6-month career roadmaps, skill gap analyses, and predictive admission insights. Key features include a robust in-memory cutoff-based college recommendation engine, an interactive virtual AI Counselor, a bulk CSV data ingestion utility for administrative scaling, and a personalized WhatsApp Notification System powered by Twilio. The result is a comprehensive, scalable, and user-centric platform that empowers students to make data-backed academic and career decisions.
+
+---
+
+## CHAPTER 1: INTRODUCTION
+
+### 1.1 Overview
+Choosing the right college course and career path is one of the most critical decisions in a student's life. However, students often face information overload and a lack of personalized mentorship. This project addresses these pain points by building an intelligent, unified portal.
+
+### 1.2 Problem Statement
+Existing admission portals and career counseling services are highly fragmented. They either provide static college lists without analyzing the student's actual likelihood of admission, or they offer generic career advice without actionable roadmaps. There is a strong need for an integrated system that maps a student's academic performance (cutoff scores) directly to potential colleges while simultaneously guiding them on long-term career skills.
+
+### 1.3 Objectives
+- To design a responsive, modern web application for student career guidance.
+- To integrate advanced generative AI (Gemini 2.5) for producing highly personalized career roadmaps and real-time chatbot counseling.
+- To build a data-driven college recommendation engine based on historical cutoff marks.
+- To implement proactive user engagement through a WhatsApp Notification System.
+
+### 1.4 About the Company
+This internship was conducted at **Anti Gravity**, an organization focused on developing cutting-edge AI and software solutions. The project was built from scratch to deployment, encompassing full-stack development, database architecture, and third-party API integration.
+
+---
+
+## CHAPTER 2: SYSTEM REQUIREMENTS & ARCHITECTURE
+
+### 2.1 Software Requirements
+- **Frontend Framework:** React.js powered by Vite for optimized performance.
+- **Styling:** Tailwind CSS for a responsive, "Glassmorphic" UI design.
+- **Backend Environment:** Node.js runtime with the Express.js framework.
+- **Database Architecture:** Mongoose (MongoDB) schemas coupled with a custom Local JSON Fallback system to ensure 100% local uptime and persistence.
+- **Third-Party APIs:** 
+  - Google Gemini 2.5 API (AI Logic & Chatbot)
+  - Twilio API (WhatsApp Notifications)
+  - PapaParse (Client-side CSV Processing)
+
+### 2.2 System Architecture
+The platform follows a Client-Server RESTful architecture. The React frontend handles user interactions and state management (using Context APIs), sending secure JSON payloads via HTTP requests to the Node.js backend. The backend processes these requests, communicates with the database layer, orchestrates calls to external APIs (Gemini/Twilio), and serves JSON responses back to the client. Background tasks, such as daily automated notifications, are handled seamlessly by `node-cron` on the server layer.
+
+---
+
+## CHAPTER 3: MODULES & IMPLEMENTATION
+
+### 3.1 Initial Setup & Architecture Design
+- Initialized the Vite + React frontend to guarantee fast hot-module reloading.
+- Scaffolded the Node.js backend server to handle API routing, secure authentication, and data processing.
+- Configured Tailwind CSS, establishing a modern, responsive, and dynamic UI design language featuring seamless Dark/Light mode toggling.
+
+### 3.2 Secure User Management & Authentication
+- Created full-stack Registration and Login flows, expanding the user profile to capture critical demographic data (Age, State, District, Phone Number).
+- Implemented **Bcrypt.js** to hash passwords and generated **JSON Web Tokens (JWT)** on successful logins to secure protected API requests.
+- Introduced Role-Based Access Control (RBAC) via "Free" and "Premium Pro" subscription tiers.
+
+### 3.3 AI Engine Integration (Gemini 2.5)
+- Built a multi-step dynamic React form to collect academic history and soft skills.
+- Integrated the Google Gemini API in the backend (`aiController.js`) using engineered prompts to return strict JSON containing a tailored **6-Month Placement Roadmap** and course recommendations.
+- Developed an interactive **24/7 AI Virtual Counselor** chatbot interface bound strictly to educational context.
+
+### 3.4 College Data & Cutoff Recommendation Engine
+- Built robust data structures (`collegeDatabase.js`, `courseCutoffDatabase.js`) and filtering algorithms allowing students to sort by State, Stream, Course, and Type.
+- Implemented a Cutoff-Based Eligibility Finder where students enter their actual Cutoff Score to receive admission probabilities (High, Moderate, Safe Chance).
+- Developed an administrative **CSV Import Feature** enabling drag-and-drop file uploads for spreadsheets containing 5000+ rows of college cutoff data, processing it on the client before securely transmitting it to the backend.
+
+### 3.5 WhatsApp Notification System
+- Architected a personalized notification layer using the **Twilio API**.
+- Designed a **Settings Dashboard** where users can opt-in to specific notification categories (e.g., Scholarship Alerts, Daily Quizzes).
+- Integrated `node-cron` to schedule automated daily sweeps (e.g., sending WhatsApp reminders at 9:00 AM).
+
+---
+
+## CHAPTER 4: SYSTEM TESTING
+
+To ensure the reliability and accuracy of the Career Compass AI platform, multiple testing phases were conducted:
+- **Unit Testing:** Verified individual API endpoints (e.g., ensuring `/api/auth/register` correctly hashes passwords and rejects duplicate emails).
+- **Integration Testing:** Ensured the backend correctly parses and forwards user prompts to the Gemini API, and that the frontend accurately renders the complex JSON roadmap returned.
+- **Data Validation Testing:** Tested the CSV Import feature by uploading spreadsheets with missing columns and invalid datatypes to ensure the error-handling algorithms gracefully rejected bad data.
+
+---
+
+## CHAPTER 5: CONCLUSION & FUTURE SCOPE
+
+### 5.1 Conclusion
+The Career Compass AI platform was successfully designed, developed, and deployed during the internship at Anti Gravity. It effectively bridges the gap between raw student academic data and personalized career mentorship. By leveraging modern web technologies and powerful AI APIs, the system provides a fast, responsive, and highly intelligent guidance ecosystem.
+
+### 5.2 Future Scope
+While the current platform is fully functional, future enhancements could include:
+- Migrating the hybrid database entirely to a managed PostgreSQL cluster for massive scalability.
+- Integrating a real-time payment gateway (e.g., Razorpay/Stripe) to process Premium subscriptions automatically.
+- Implementing live 1-on-1 video mentoring sessions with human counselors alongside the AI chatbot.
